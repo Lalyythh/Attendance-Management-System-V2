@@ -1,0 +1,129 @@
+{
+  "admin": [
+    {
+      "id": "1",
+      "uid": "admin001",
+      "name": "Parag Joshi",
+      "email": "parag@admin.com",
+      "phone": "9876543210",
+      "password": "1234",
+      "role": "Admin",
+      "department": "Administration",
+      "joiningDate": "2020-01-15"
+    },
+    {
+      "id": "2",
+      "uid": "admin002",
+      "name": "Panchashil",
+      "email": "panchashil@admin.com",
+      "phone": "9876543211",
+      "password": "admin@123",
+      "role": "Admin",
+      "department": "Administration",
+      "joiningDate": "2021-06-20"
+    }
+  ],
+  "teachers": [
+    {
+      "id": "101",
+      "uid": "teacher001",
+      "name": "Stephan",
+      "email": "stephan@teacher.com",
+      "phone": "9876543212",
+      "password": "stephan123",
+      "role": "Teacher",
+      "department": "Mathematics",
+      "joiningDate": "2019-07-15",
+      "qualification": "M.Sc Mathematics"
+    },
+    {
+      "id": "102",
+      "uid": "teacher002",
+      "name": "Nickson",
+      "email": "nickson@teacher.com",
+      "phone": "9876543213",
+      "password": "nickson123",
+      "role": "Teacher",
+      "department": "English",
+      "joiningDate": "2020-08-10",
+      "qualification": "M.A English"
+    }
+  ],
+  "users": [
+    {
+      "id": "201",
+      "uid": "student001",
+      "name": "Girish",
+      "email": "girish@student.com",
+      "phone": "9876543220",
+      "password": "girish@123",
+      "role": "Student",
+      "class": "10th A",
+      "rollNumber": "001",
+      "enrollmentDate": "2023-06-15"
+    },
+    {
+      "id": "202",
+      "uid": "student002",
+      "name": "Kishore",
+      "email": "kishore@student.com",
+      "phone": "9876543221",
+      "password": "kishore@123",
+      "role": "Student",
+      "class": "10th A",
+      "rollNumber": "002",
+      "enrollmentDate": "2023-06-15"
+    },
+    {
+      "id": "203",
+      "uid": "student003",
+      "name": "Saran",
+      "email": "saran@student.com",
+      "phone": "9876543222",
+      "password": "saran@123",
+      "role": "Student",
+      "class": "10th A",
+      "rollNumber": "003",
+      "enrollmentDate": "2023-06-15"
+    }
+  ],
+  "attendance": [
+    {
+      "id": "3d78",
+      "user_name": "Girish",
+      "user_id": "201",
+      "user_role": "Student",
+      "date": "2026-02-12",
+      "checkIn": "00:01:51",
+      "checkOut": "00:01:56"
+    },
+    {
+      "id": "949c",
+      "user_name": "Kishore",
+      "user_id": "202",
+      "user_role": "Student",
+      "date": "2026-02-12",
+      "checkIn": "00:02:48",
+      "checkOut": "00:02:58"
+    },
+    {
+      "id": "6c53",
+      "user_name": "Saran",
+      "user_id": "203",
+      "user_role": "Student",
+      "date": "2026-02-12",
+      "checkIn": "00:09:57",
+      "checkOut": "00:10:05"
+    }
+  ],
+  "TeacherAttendance": [],
+  "leaveRequests": [
+    {
+      "id": "d957",
+      "user_id": "202",
+      "user_name": "Kishore",
+      "reason": "wedding",
+      "status": "Approved"
+    }
+  ]
+}
