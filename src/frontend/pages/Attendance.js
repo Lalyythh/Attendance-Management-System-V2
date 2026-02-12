@@ -36,7 +36,10 @@ function Attendance(){
       date: new Date().toISOString().split("T")[0],
       checkIn: new Date().toLocaleTimeString(),
       checkOut: null
-    }).then(() => window.location.reload())
+    }).then(() => {
+      customAlert("Checked in successfully!");
+      setTimeout(() => window.location.reload(), 1000);
+    })
     .catch(err => customAlert("Check-in failed: " + err.message));
   }
 
@@ -44,32 +47,62 @@ function Attendance(){
     const endpoint = currentUser.role === "Teacher" ? "/TeacherAttendance" : "/attendance";
     await API.patch(`${endpoint}/${id}`, {
       checkOut: new Date().toLocaleTimeString()
-    }).then(() => window.location.reload())
+    }).then(() => {
+      customAlert("Checked out successfully!");
+      setTimeout(() => window.location.reload(), 1000);
+    })
     .catch(err => customAlert("Check-out failed: " + err.message));
   }
 
   return(
-    <div className="">
-      <h3>Attendance</h3>
-      <button onClick={checkIn}>Check In</button>
-      <table className="table table-bordered">
-        <thead>
-          <tr><th>Date</th><th>Check In</th><th>Check Out</th></tr>
-        </thead>
-        <tbody>
-          {records.map(r=>(
-            <tr key={r.id}>
-              
-              <td>{r.date}</td>
-              <td>{r.checkIn}</td>
-              <td>
-                {r.checkOut || 
-                  <button onClick={()=>checkOut(r.id)}>Check Out</button>}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="card mb-4">
+      <div className="card-body">
+        <h3 className="card-title mb-4">My Attendance</h3>
+        
+        <div className="mb-4">
+          <button className="btn btn-success btn-lg" onClick={checkIn}>
+            <i className="bi bi-check-circle me-2"></i>
+            Check In
+          </button>
+        </div>
+
+        <div className="table-responsive">
+          <table className="table table-bordered table-hover">
+            <thead className="table-light">
+              <tr>
+                <th>Date</th>
+                <th>Check In</th>
+                <th>Check Out</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {records.length === 0 ? (
+                <tr><td colSpan="4" className="text-center text-muted">No attendance records found</td></tr>
+              ) : (
+                records.map(r=>(
+                  <tr key={r.id}>
+                    <td>{r.date}</td>
+                    <td>{r.checkIn}</td>
+                    <td>
+                      {r.checkOut ? r.checkOut : 
+                        <button className="btn btn-warning btn-sm" onClick={()=>checkOut(r.id)}>
+                          Check Out
+                        </button>
+                      }
+                    </td>
+                    <td>
+                      <span className={`badge ${r.checkOut ? 'bg-success' : 'bg-warning text-dark'}`}>
+                        {r.checkOut ? 'Complete' : 'In Progress'}
+                      </span>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   )
 }

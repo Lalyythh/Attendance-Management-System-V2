@@ -15,13 +15,22 @@ function AdminDashboard(){
   }
   
   return(
-    <div className="container">
-      <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px'}}>
-         <h2>Admin Dashboard</h2>
-         <div>
-           <span style={{marginRight: '20px', fontSize: '16px'}}>Welcome, <strong>{admin?.name || "Admin"}</strong></span>
-           <Link to='/' className="btn btn-primary btn-sm" onClick={logout}>Logout</Link>
-         </div>
+    <div className="container mt-4">
+      <div className="card mb-4 border-0 shadow-sm" style={{background: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"}}>
+        <div className="card-body text-white">
+          <div className="d-flex justify-content-between align-items-center flex-wrap">
+            <div className="mb-2 mb-md-0">
+              <h2 className="mb-1">Admin Dashboard</h2>
+              <p className="mb-0 opacity-75">Welcome back, <strong>{admin?.name || "Admin"}</strong></p>
+            </div>
+            <div>
+              <Link to='/' className="btn btn-light" onClick={logout} style={{minWidth: "100px"}}>
+                <i className="bi bi-box-arrow-right me-2"></i>
+                Logout
+              </Link>
+            </div>
+          </div>
+        </div>
       </div>
       
       <ManageUsers/>
