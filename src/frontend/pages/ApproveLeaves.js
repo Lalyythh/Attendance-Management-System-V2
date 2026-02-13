@@ -29,32 +29,64 @@ function ApproveLeaves(){
   }
 
   return(
-    <div className="card bg-light text-dark">
-      <h3>Approve Leaves</h3>
+    <div className="card mb-4 bg-light text-dark">
+      <div className="card-body">
+        <h3 className="card-title mb-4">Approve Leave Requests</h3>
 
-      <table className="table table-bordered">
-          <thead className="table-primary">
-          <tr><th>Name</th><th>Reason</th><th>Leave Status</th><th>Approve </th><th>Reject</th></tr>
-        </thead>
-        <tbody>
-          {leaves.map(l=>(
-            <tr key={l.id}>
-              
-              <td>{l.user_name}</td>
-              <td>{l.reason}</td>
-              <td><span style={getStatusStyle(l.status)}>{l.status}</span></td>
-              <td>
-                <button className="btn btn-success" onClick={()=>update(l.id,"Approved")} style={{background: "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)"}}>Approve</button>
-              </td>
-              <td>
-                <button className="btn btn-danger" onClick={()=>update(l.id,"Rejected")} style={{background: "linear-gradient(135deg, #ee0979 0%, #ff6a00 100%)"}}>Reject</button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-        
-      </table>
-     
+        <div className="table-responsive">
+          <table className="table table-bordered table-hover">
+            <thead className="table-primary">
+              <tr>
+                <th>Name</th>
+                <th>Leave Type</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {leaves.length === 0 ? (
+                <tr><td colSpan="7" className="text-center text-muted">No leave requests found</td></tr>
+              ) : (
+                leaves.map(l=>(
+                  <tr key={l.id}>
+                    <td>{l.user_name}</td>
+                    <td>{l.leave_type || "N/A"}</td>
+                    <td>{l.start_date || "N/A"}</td>
+                    <td>{l.end_date || "N/A"}</td>
+                    <td>{l.reason}</td>
+                    <td><span style={getStatusStyle(l.status)}>{l.status}</span></td>
+                    <td>
+                      {l.status === "Pending" ? (
+                        <>
+                          <button 
+                            className="btn btn-success btn-sm me-2" 
+                            onClick={()=>update(l.id,"Approved")}
+                            style={{background: "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)"}}
+                          >
+                            Approve
+                          </button>
+                          <button 
+                            className="btn btn-danger btn-sm" 
+                            onClick={()=>update(l.id,"Rejected")}
+                            style={{background: "linear-gradient(135deg, #ee0979 0%, #ff6a00 100%)"}}
+                          >
+                            Reject
+                          </button>
+                        </>
+                      ) : (
+                        <span className="text-muted">No action needed</span>
+                      )}
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   )
 }

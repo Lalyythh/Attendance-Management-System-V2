@@ -3,24 +3,13 @@
     {
       "id": "1",
       "uid": "admin001",
-      "name": "Parag Joshi",
-      "email": "parag@admin.com",
+      "name": "ADMIN",
+      "email": "admin@admin.com",
       "phone": "9876543210",
       "password": "1234",
       "role": "Admin",
       "department": "Administration",
       "joiningDate": "2020-01-15"
-    },
-    {
-      "id": "2",
-      "uid": "admin002",
-      "name": "Panchashil",
-      "email": "panchashil@admin.com",
-      "phone": "9876543211",
-      "password": "admin@123",
-      "role": "Admin",
-      "department": "Administration",
-      "joiningDate": "2021-06-20"
     }
   ],
   "teachers": [
@@ -114,16 +103,50 @@
       "date": "2026-02-12",
       "checkIn": "00:09:57",
       "checkOut": "00:10:05"
+    },
+    {
+      "id": "19c6",
+      "user_name": "Girish",
+      "user_id": "201",
+      "user_role": "Student",
+      "date": "2026-02-12",
+      "checkIn": "01:30:00",
+      "checkOut": "01:30:09"
     }
   ],
-  "TeacherAttendance": [],
+  "TeacherAttendance": [
+    {
+      "id": "4765",
+      "user_name": "Stephan",
+      "user_id": "101",
+      "user_role": "Teacher",
+      "date": "2026-02-12",
+      "checkIn": "01:39:48",
+      "checkOut": "01:39:54"
+    }
+  ],
   "leaveRequests": [
     {
-      "id": "d957",
+      "id": "5a2d",
+      "user_id": "201",
+      "user_name": "Girish",
+      "leave_type": "Sick Leave",
+      "start_date": "2026-02-14",
+      "end_date": "2026-02-14",
+      "reason": "Dysentery",
+      "status": "Rejected",
+      "created_at": "2026-02-12T20:01:13.670Z"
+    },
+    {
+      "id": "cf18",
       "user_id": "202",
       "user_name": "Kishore",
-      "reason": "wedding",
-      "status": "Approved"
+      "leave_type": "Absent",
+      "start_date": "2026-02-15",
+      "end_date": "2026-02-15",
+      "reason": "Slept",
+      "status": "Approved",
+      "created_at": "2026-02-12T20:03:52.099Z"
     }
   ]
 }
